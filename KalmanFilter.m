@@ -9,7 +9,7 @@ x = repmat([8 0],500,1);
 
 %generate random measuremet data with given noise
 z = [x(:,1) + randn(500,1)*R_x x(:,2) + randn(500,1)*R_v];
-
+%%
 baseline_x_rmse = sqrt(sum((x(:,1) - z(:,1)).^2)/500);
 baseline_xv_rmse = sqrt(sum((x(:,2) - z(:,2)).^2)/500);
 
@@ -28,7 +28,7 @@ x_hat = [0; 0]; %initial Estimate
 
 x_f = zeros(500,1);
 xv_f = zeros(500,1);
-
+%%
 for t = 1:500
     %predict
     x_hat = F*x_hat;
@@ -42,7 +42,7 @@ for t = 1:500
     x_f(t) = x_hat(1);
     xv_f(t) = x_hat(2);
 end
-
+%%
 plot(x(:,1),"DisplayName","Actual")
 hold on
 plot(z(:,1),"DisplayName","Measurements")
